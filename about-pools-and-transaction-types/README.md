@@ -294,6 +294,8 @@ The initial comparison should cover:
 
 ## Part III. Implementation evidence and open questions
 
+> **Historical implementation references:** paths, identifiers, and API spellings in this part describe the source revision inspected for this research. They intentionally retain that revision's names (including pre-`expr` spellings) and are not statements of the current go-engine vocabulary.
+
 ### 8. Implementation mapping and evidence
 
 Implementation conformance has not been established by this document. This section records **implementation mappings**: observed correspondences between pool/transaction model concepts and `go-engine` structures or execution paths. They are specific to the inspected source snapshot and do not make implementation details normative or establish complete semantic conformance.
