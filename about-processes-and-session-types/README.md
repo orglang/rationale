@@ -69,9 +69,9 @@ Record mismatches explicitly; treat similarly named concepts as equivalent only 
 
 ### 2. Core concepts
 
-Use the [OrgLang glossary](../GLOSSARY.md) for shared definitions of processes, **term declarations** and **term definitions**, **Execution** aggregates rooted at **Execution** entities, channel placeholders, and session types. The abstract channel and endpoint model is defined in [Executions and connections, Section 3](../about-executions-and-connections/README.md#3-channels-and-endpoints); process-specific provider/client roles and channel cardinality are defined in this document.
+Use the [OrgLang glossary](../GLOSSARY.md) for shared definitions of processes, **term declarations** and **term definitions**, **Execution** aggregates and their single **Evaluation**, channel placeholders, and session types. The abstract channel and endpoint model is defined in [Executions and connections, Section 3](../about-executions-and-connections/README.md#3-channels-and-endpoints); process-specific provider/client roles and channel cardinality are defined in this document.
 
-Named-process invocation and Execution aggregate creation, including its Execution aggregate root, are specified canonically in [Calls and spawns](../about-calls-and-spawns/README.md). Every Execution aggregate is identified by its **Execution aggregate** root, whose identifier is never reused; this is a model-wide identity policy. The runtime environment records active **Bindings**. A Binding identifies a variable by its **Execution–Placeholder** pair and a channel by its **Channel Identifier**, in the context of an **Endpoint** and a **Connection**. A positive Binding is established when the corresponding Publication and Subscription match. A Binding may be released while its Endpoint remains as a historical entity of the Connection.
+Named-process invocation and Execution aggregate creation, including its single Evaluation, are specified canonically in [Calls and spawns](../about-calls-and-spawns/README.md). Every Execution aggregate is identified by its aggregate root, whose identifier is never reused; this is a model-wide identity policy. The runtime environment records active **Bindings**. A Binding identifies a variable by its **Execution–Placeholder** pair and a channel by its **Channel Identifier**, in the context of an **Endpoint** and a **Connection**. A positive Binding is established when the corresponding Publication and Subscription match. A Binding may be released while its Endpoint remains as a historical entity of the Connection.
 
 A **Connection** has persistent provider and client endpoints. The first act of each interaction, whether Publication or Subscription, creates a new Channel with its own identifier; the complementary act refers to that same Channel when the pair matches. The same Endpoint may therefore participate in successive interactions through different Channels and may be associated successively with different Executions. For channel types, the **provider endpoint** supplies the reference perspective; the **client endpoint** performs the complementary actions. This provider/client relationship is shared by session types and transaction types. The request/response example and the evolution of the type continuation are illustrated in Section 3.
 
@@ -229,6 +229,8 @@ The trace therefore contains two matching events: the forwarding message matches
 
 
 ## Part III. Implementation evidence and open questions
+
+> **Historical implementation references:** paths, identifiers, and API spellings in this part describe the source revision inspected for this research. They intentionally retain that revision's names (including pre-`expr` spellings) and are not statements of the current go-engine vocabulary.
 
 This part checks how the implementation corresponds to the language model and intended call contracts established in Parts I and II. Read the evidence in sequence: AST and type-checker coverage, representation and serialization, execution paths, then unresolved questions. Interpret each finding within its layer; end-to-end conclusions require evidence across layers.
 
