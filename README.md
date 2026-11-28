@@ -13,7 +13,7 @@ The distinction matters: a request to perform work does not itself mean that a s
 
 ## The models
 
-- [Executions and connections](about-executions-and-connections/README.md) describes the abstract runtime mechanisms: Execution aggregates and their Evaluation state, identifiers, placeholders, channels, publication, subscription, matching, and continuations.
+- [Executions and communications](about-executions-and-communications/README.md) describes the abstract runtime mechanisms: Execution aggregates and their Evaluation state, identifiers, placeholders, channels, publication, subscription, matching, and continuations.
 - [Pools and transaction types](about-pools-and-transaction-types/README.md) describes pools, transaction protocols, negotiation, and established agreements.
 - [Processes and session types](about-processes-and-session-types/README.md) describes process declarations, process expressions, and the protocols governing process communication.
 - [Calls and spawns](about-calls-and-spawns/README.md) describes named-process invocation, Execution aggregate creation, channel transfer, and the boundary with pool-level spawning.
