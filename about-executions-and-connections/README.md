@@ -54,7 +54,7 @@ The Endpoint remains the same historical entity throughout; releasing a binding 
 
 A **transfer of client usage right** or **provider channel-servicing responsibility** may be defined as a direct handoff between executions. Where a call contract specifies such a handoff as atomic, it is observed as one indivisible change, without an intermediate state in which the right or responsibility is unassigned or assigned to multiple executions. This atomic handoff rule does not prescribe the behavior of sending a channel as a value over another channel: in that case, the source binding may be released before the recipient establishes a new binding. The channel's identity and the Connection's endpoint identities remain unchanged.
 
-An **ExternalCall** may transfer client usage rights for supplied channels while leaving the corresponding provider channel-servicing responsibilities with their existing providers. An **InternalCall** transfers the complete channel environment of the old execution to the new execution: client usage rights for client-side bindings and provider channel-servicing responsibilities for provider-side bindings. In both cases, peer participants' complementary relations remain in place.
+An **ExternalCall** may transfer client usage rights for supplied channels while leaving the corresponding provider channel-servicing responsibilities with their existing providers. An **InternalCall** transfers the complete channel environment from the old Evaluation to the new Evaluation: client usage rights for client-side bindings and provider channel-servicing responsibilities for provider-side bindings. In both cases, peer participants' complementary relations remain in place.
 
 ## Part II. Abstract communication model
 
