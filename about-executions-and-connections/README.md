@@ -6,13 +6,13 @@
 
 ## Part I. Conceptual model
 
-### 1. Computation and execution
+### 1. Execution and evaluation
 
-A **Computation** is an aggregate in the computational context, rooted at an **Execution**. The **Execution** aggregate root represents a concrete execution and has its own unique identifier and **execution state**. Applications and reductions unfold within an execution.
+An **Execution** is an aggregate root in each bounded context. It represents one concrete process execution and has its own unique identifier and revision. The aggregate contains exactly one **Evaluation**; the Evaluation has no independent identifier or aggregate boundary. Applications and reductions unfold within that Evaluation.
 
-The aggregate root is the entity through which the aggregate is identified and accessed. This description does not prescribe additional cardinality or lifecycle rules.
+The Execution aggregate root is the entity through which the aggregate is identified and accessed. Its identity and revision define the aggregate's consistency boundary. The Evaluation owns the mutable runtime state, including variables and channel bindings; repeated steps update that same Evaluation rather than creating another one. The current model does not introduce multiple evaluations, retry history, or run history within one Execution.
 
-A computation is not an identifier, a term, or a channel. An identifier may refer to a runtime resource; a term describes an action or expression; a channel provides a communication relation between two participant-relative endpoints.
+An Evaluation is not an identifier, a term, or a channel. An identifier may refer to a runtime resource; a term describes an action or expression; a channel provides a communication relation between two participant-relative endpoints.
 
 ### 2. Identifiers and placeholders
 
@@ -26,7 +26,7 @@ This distinction is important for channel references. An identifier denotes the 
 
 A **Connection** is the stable communication aggregate root, with its own unique identifier. It has two persistent logical **endpoints**: a **provider endpoint** and a **client endpoint**. These endpoints are the two participant-relative sides of the Connection; their identities persist throughout the Connection, independently of the channels used for individual interactions.
 
-**Connection scope is domain-specific.** A Connection belongs to the communication context whose participants and interactions it represents; the generic term does not imply that all communication involving a process or pool shares one Connection. In particular, a **pool-level Connection** is the pool's persistent public transaction channel, used for pool discovery, negotiation, and allocation-state agreements. A **process-level Connection** belongs to a process computation and represents communication on that process's provider channel. These are distinct resources with distinct identities and lifecycles. A pool-level `Up … Down` interaction uses the selected pool's already-existing public Connection; it neither creates nor communicates over the process-level Connection. A process-level Connection must not be inferred from, identified with, or substituted for the pool-level Connection. Domain-specific documents define when each Connection is created and how it is associated with its participants: [Pools and transaction types](../about-pools-and-transaction-types/README.md) defines the pool-level Connection, and [Calls and spawns](../about-calls-and-spawns/README.md) defines process-computation creation and its provider channel.
+**Connection scope is domain-specific.** A Connection belongs to the communication context whose participants and interactions it represents; the generic term does not imply that all communication involving a process or pool shares one Connection. In particular, a **pool-level Connection** is the pool's persistent public transaction channel, used for pool discovery, negotiation, and allocation-state agreements. A **process-level Connection** belongs to a process Execution and represents communication on that process's provider channel. These are distinct resources with distinct identities and lifecycles. A pool-level `Up … Down` interaction uses the selected pool's already-existing public Connection; it neither creates nor communicates over the process-level Connection. A process-level Connection must not be inferred from, identified with, or substituted for the pool-level Connection. Domain-specific documents define when each Connection is created and how it is associated with its participants: [Pools and transaction types](../about-pools-and-transaction-types/README.md) defines the pool-level Connection, and [Calls and spawns](../about-calls-and-spawns/README.md) defines process Execution creation and its provider channel.
 
 A **channel** is a communication resource used by the two endpoints of a Connection for an individual interaction. The first act of an interaction—either a **Publication** or a **Subscription**—creates a new channel with its own unique identifier. That act refers to the newly created channel and remains pending until the complementary act refers to the same channel identifier. Matching pairs the two acts and completes the interaction; it does not create another channel. Thus, a Connection may use a succession of distinct channels while retaining the same provider and client endpoints. A channel identifier, a Connection identifier, a local placeholder, and an execution identifier are distinct kinds of reference. Their representations must not be conflated.
 
@@ -68,7 +68,7 @@ The abstract term forms are:
 | *c*.*V* | Publish value *V* on channel *c*. |
 | `case` *c* *K* | Subscribe on channel *c* with continuation *K*. |
 
-**Publication** and **subscription** are complementary endpoint actions. A publication that has no matching subscription remains pending; a subscription that has no matching publication also remains pending. The communication interaction takes effect when the corresponding actions match. Matching makes the received value available to the subscription's continuation; it does not imply that both computations execute simultaneously.
+**Publication** and **subscription** are complementary endpoint actions. A publication that has no matching subscription remains pending; a subscription that has no matching publication also remains pending. The communication interaction takes effect when the corresponding actions match. Matching makes the received value available to the subscription's continuation; it does not imply that both Evaluations execute simultaneously.
 
 The concrete values, permitted interactions, and continuation obligations are defined by the domain-specific model using the channel. **Communication** is an aggregate in the communication context, rooted at a **Connection**. The **Connection** aggregate root represents an ordered sequence of communication **Acts**, each of which is a publication or a subscription. The first Act for an interaction creates its Channel and refers to that Channel by its unique Channel Identifier. It remains pending until a complementary Act refers to the same Channel Identifier. The Publication/Subscription pair then constitutes one interaction on that already-created Channel; Matching does not create the Channel. The Connection's provider and client endpoints persist across these interactions.
 
@@ -90,7 +90,7 @@ The exact matching relation between values and patterns, and the placeholder rep
 
 ### 7. Types and constraints
 
-Type expressions may be composed using connectives of different arities: unary, binary, or n-ary. A type expression may also carry a **constraint** or **refinement** that restricts the states or values for which an interaction is permitted.
+Type expressions may be composed using connectives of different arities: unary, binary, or n-ary. A type expression may also carry a **constraint** or **refinement** that restricts the states or values for which an interaction is permitted. In the implementation, Expression uses the short name `expr` (`Expr*` identifiers and `expr_*` persisted names). This denotes expression nodes within a Definition; it does not introduce a third Type/Term content domain.
 
 This section establishes only the general vocabulary of type expressions, connectives, constraints, and refinements. Concrete constructors, duality rules, and typing judgments are defined by the domain-specific models.
 
