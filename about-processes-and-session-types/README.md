@@ -88,10 +88,10 @@ Use one row for each proposed correspondence. **Mapping status** reports corresp
 | Client channel placeholders | Client-role channel parameters in the process interface | `AssetVars` in `DecSpec` | Provisional | The implementation comment supports this interpretation; verify the full resolution path. |
 | `InternalCall` provider channel (`X`) | No equivalent established in the inspected excerpt | `LinkSpec.X` (AST spelling: process-expression constructor `LinkSpec`) | Unresolved | Intended to denote the existing provider channel, but the field is typed as `identity.ADT`, not a channel-placeholder symbol. Runtime resolution is unverified. |
 | `InternalCall` client channels (`Ys`) | No equivalent established in the inspected excerpt | `LinkSpec.Ys` (AST constructor: `LinkSpec`) | Unresolved | Intended to denote client channels in declaration order; representation and runtime resolution are unverified. |
-| `ExternalCall` | `a ← p b`; publication substitution rule | `CallSpec`, `ProcTermQN`, `ValChnlPHs`, `ContExp`, `NewChnlPH` | Provisional | Publication supports invocation and substitution; see Section 7 for the intended contract and Section 14 for unresolved details. Implementation mapping remains unverified. |
+| `ExternalCall` | `a ← p b`; publication substitution rule | `CallSpec`, `ProcTermQN`, `ValChnlPHs`, `ContExpr`, `NewChnlPH` | Provisional | Publication supports invocation and substitution; see Section 7 for the intended contract and Section 14 for unresolved details. Implementation mapping remains unverified. |
 | `InternalCall` | No equivalent established | `LinkSpec` (implementation AST spelling `Link`) | Unresolved | Agreed intended behavior transfers all channels bound to the invoking execution into a fresh execution and semantically terminates the old execution; no complete adapter/executor path was found. |
-| Send/publish action (`pub`) | `msg` | `PubRec`, `ValExp` | Provisional | The names align with the send/message side in the described forwarding trace; end-to-end state semantics remain open. |
-| Service/wait action (`sub`) | `srv` | `SubRec`, `ContExp` | Provisional | The names align with the service/waiting side in the described forwarding trace; end-to-end state semantics remain open. |
+| Send/publish action (`pub`) | `msg` | `PubRec`, `ValExpr` | Provisional | The names align with the send/message side in the described forwarding trace; end-to-end state semantics remain open. |
+| Service/wait action (`sub`) | `srv` | `SubRec`, `ContExpr` | Provisional | The names align with the service/waiting side in the described forwarding trace; end-to-end state semantics remain open. |
 | **Type continuation** | Remaining interactions described by the session type | Type-continuation value / checker context (`LinearVars`) | Unresolved | Conceptual correspondence only; state-update invariants remain open. |
 Record mismatches among OrgLang terminology, publication terminology, and implementation names. Treat these terms as synonyms only when evidence supports the mapping. Intended behavior is described in Section 7; implementation findings and remaining questions are separated in Part III.
 
@@ -205,7 +205,7 @@ The supplied publication gives the named-process call rule:
 
 when the definition x ← p y = P is present in the definition environment. Here `p` names the definition, and the rule substitutes actual channel names for the corresponding formal names.
 
-Table 4.2 likewise describes `a ← p b` as a call to named process `p`, which may communicate along channels `a` and `b`. This supports the reading of the publication construct as named-process invocation with channel substitution. It does not, by itself, establish OrgLang's complete `ExternalCall` contract or the runtime meaning of `ContExp`; those are project-level intended semantics documented in Section 7, with implementation conformance tracked separately.
+Table 4.2 likewise describes `a ← p b` as a call to named process `p`, which may communicate along channels `a` and `b`. This supports the reading of the publication construct as named-process invocation with channel substitution. It does not, by itself, establish OrgLang's complete `ExternalCall` contract or the runtime meaning of `ContExpr`; those are project-level intended semantics documented in Section 7, with implementation conformance tracked separately.
 
 Named-process calls are distinct from the cut/spawn rule `x ← P ; Q`, which has an inline process body `P`, a continuation `Q`, and allocates a fresh channel shared by the resulting processes.
 
@@ -218,7 +218,7 @@ The publication also gives the following forwarding rules. The mode parameter `m
     proc(d⁺ ← c⁺) → !⁺msg(d⁺, c⁺)   id: forward+
     proc(d⁻ ← c⁻) → !⁻srv(d⁻, c⁻)   id: forward−
 
-The proposed correspondences between publication terms `msg` / `srv` and OrgLang terms `pub` / `sub` are recorded in the terminology table in Section 2; they remain provisional, not established synonyms. In the inspected implementation, `PubRec` stores a `ValExp` (publication/message action) and `SubRec` stores a `ContExp` (subscription/service continuation). The `Fwd` executor examines channel polarity and pending communication turns, redirecting the relevant turn; if none is pending, it records a publication or subscription turn carrying a forwarding record. Some source branches still contain TODOs, so this is not a complete correctness proof.
+The proposed correspondences between publication terms `msg` / `srv` and OrgLang terms `pub` / `sub` are recorded in the terminology table in Section 2; they remain provisional, not established synonyms. In the inspected implementation, `PubRec` stores a `ValExpr` (publication/message action) and `SubRec` stores a `ContExpr` (subscription/service continuation). The `Fwd` executor examines channel polarity and pending communication turns, redirecting the relevant turn; if none is pending, it records a publication or subscription turn carrying a forwarding record. Some source branches still contain TODOs, so this is not a complete correctness proof.
 
 #### Reading the publication's forwarding example
 

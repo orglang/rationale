@@ -54,7 +54,7 @@ The operation-specific sections below provide the complete contracts for `Extern
 
 #### `ExternalCall`
 
-**Before:** the caller is executing an `ExternalCall` expression, with its current Connection environment and a continuation `ContExp` (the implementation field for the expression the caller should continue with).
+**Before:** the caller is executing an `ExternalCall` expression, with its current Connection environment and a continuation `ContExpr` (the implementation field for the expression the caller should continue with).
 
 **Agreed project contract:** This section records the intended OrgLang contract agreed for this research. Correspondence with a published language specification and conformance with the current implementation are tracked separately.
 
